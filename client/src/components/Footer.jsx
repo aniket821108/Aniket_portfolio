@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { Github, Linkedin, Mail, Heart, ArrowUp } from 'lucide-react';
+import BrandLogo from './ui/BrandLogo';
 
 const LINKS = [
   {
@@ -38,12 +39,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
           {/* Logo */}
           <Link to="hero" smooth duration={700} className="cursor-pointer select-none">
-            <span className="font-display font-extrabold text-xl tracking-tight">
-              <span className="gradient-text">AK</span>
-              <span className="text-text-muted font-mono text-xs ml-2">
-                {'{ dev }'}
-              </span>
-            </span>
+            <BrandLogo />
           </Link>
 
           {/* Quick nav */}

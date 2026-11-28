@@ -16,18 +16,33 @@ const projectSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    highlights: {
+      type: [String],
+      default: [],
+    },
     techStack: {
       type: [String],
       required: [true, 'Tech stack is required'],
     },
     category: {
       type: String,
-      enum: ['fullstack', 'ml', 'other'],
+      enum: ['fullstack', 'mobile', 'systems', 'ml', 'other'],
       default: 'fullstack',
     },
     githubUrl: String,
     liveUrl: String,
+    apkUrl: String,
     imageUrl: String,
+    previewType: String,
+    screenshots: {
+      type: [
+        {
+          src: String,
+          label: String,
+        },
+      ],
+      default: [],
+    },
     featured: {
       type: Boolean,
       default: false,
@@ -38,7 +53,7 @@ const projectSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['Completed', 'In Progress', 'Ongoing'],
+      enum: ['Completed', 'In Progress', 'Ongoing', 'Open Source'],
       default: 'Completed',
     },
   },

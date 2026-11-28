@@ -9,7 +9,7 @@ const skillSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['language', 'web', 'ml'],
+      enum: ['language', 'web', 'mobile', 'ml', 'tools'],
       required: [true, 'Category is required'],
     },
     proficiency: {

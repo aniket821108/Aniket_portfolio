@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
+import { Database, MonitorSmartphone, Rocket, Webhook } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SectionTitle from './ui/SectionTitle';
 
-/* ─── skill data with devicon classes ──────────── */
+/* ─── skill data with devicon classes & lucide fallbacks ─── */
 const SKILL_GROUPS = [
   {
     label: 'Languages',
@@ -21,11 +22,30 @@ const SKILL_GROUPS = [
     borderHover: 'hover:border-accent/30',
     items: [
       { name: 'React', icon: 'devicon-react-original colored' },
+      {
+        name: 'React Native Web',
+        lucideIcon: MonitorSmartphone,
+        iconColor: 'text-sky-400',
+      },
       { name: 'Node.js', icon: 'devicon-nodejs-plain colored' },
       { name: 'Express', icon: 'devicon-express-original' },
       { name: 'MongoDB', icon: 'devicon-mongodb-plain colored' },
       { name: 'Tailwind', icon: 'devicon-tailwindcss-original colored' },
       { name: 'Django', icon: 'devicon-django-plain' },
+      { name: 'REST APIs', lucideIcon: Webhook, iconColor: 'text-accent-light' },
+    ],
+  },
+  {
+    label: 'Mobile & Cross-Platform',
+    color: 'from-sky-500 to-cyan-accent',
+    borderHover: 'hover:border-sky-500/30',
+    fullWidth: true,
+    items: [
+      { name: 'React Native', icon: 'devicon-reactnative-original colored' },
+      { name: 'Expo', icon: 'devicon-expo-original' },
+      { name: 'React Navigation', icon: 'devicon-reactnavigation-original colored' },
+      { name: 'AsyncStorage', lucideIcon: Database, iconColor: 'text-sky-400' },
+      { name: 'EAS Build', lucideIcon: Rocket, iconColor: 'text-cyan-accent' },
     ],
   },
   {
@@ -51,24 +71,42 @@ const SKILL_GROUPS = [
       { name: 'VS Code', icon: 'devicon-vscode-plain colored' },
       { name: 'Postman', icon: 'devicon-postman-plain colored' },
       { name: 'Docker', icon: 'devicon-docker-plain colored' },
+      { name: 'ESLint', icon: 'devicon-eslint-plain colored' },
+      { name: 'Vercel', icon: 'devicon-vercel-original' },
     ],
   },
 ];
 
-function SkillCard({ name, icon, inView, delay, borderHover }) {
+function SkillCard({
+  name,
+  icon,
+  lucideIcon: LucideIcon,
+  iconColor = 'text-accent-light',
+  inView,
+  delay,
+  borderHover,
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16, scale: 0.95 }}
       animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ delay, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className={`glass rounded-xl p-4 flex flex-col items-center gap-3 group cursor-default ${borderHover} transition-all duration-300 hover:bg-surface-2/50`}
+      className={`glass rounded-xl p-4 flex flex-col items-center justify-center gap-3 group cursor-default ${borderHover} transition-all duration-300 hover:bg-surface-2/50`}
       whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
     >
-      <i
-        className={`${icon} text-3xl transition-transform duration-300 group-hover:scale-110`}
-        style={{ filter: icon.includes('colored') ? 'none' : 'brightness(0.7) invert(0.8)' }}
-      />
-      <span className="font-mono text-xs text-text-secondary group-hover:text-text-primary transition-colors">
+      {LucideIcon ? (
+        <LucideIcon
+          size={30}
+          strokeWidth={1.75}
+          className={`${iconColor} transition-transform duration-300 group-hover:scale-110`}
+        />
+      ) : (
+        <i
+          className={`${icon} text-3xl transition-transform duration-300 group-hover:scale-110`}
+          style={{ filter: icon.includes('colored') ? 'none' : 'brightness(0.7) invert(0.8)' }}
+        />
+      )}
+      <span className="font-mono text-xs text-center text-text-secondary group-hover:text-text-primary transition-colors leading-snug">
         {name}
       </span>
     </motion.div>
@@ -94,7 +132,7 @@ export default function Skills() {
                 duration: 0.7,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="glass rounded-2xl p-7"
+              className={`glass rounded-2xl p-6 sm:p-7 ${group.fullWidth ? 'md:col-span-2' : ''}`}
             >
               {/* Category header */}
               <h3 className="font-display font-semibold text-text-primary mb-5 flex items-center gap-2.5">
@@ -105,12 +143,20 @@ export default function Skills() {
               </h3>
 
               {/* Skills grid */}
-              <div className="grid grid-cols-3 gap-3">
+              <div
+                className={`grid gap-3 ${
+                  group.fullWidth
+                    ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5'
+                    : 'grid-cols-2 sm:grid-cols-3'
+                }`}
+              >
                 {group.items.map((skill, si) => (
                   <SkillCard
                     key={skill.name}
                     name={skill.name}
                     icon={skill.icon}
+                    lucideIcon={skill.lucideIcon}
+                    iconColor={skill.iconColor}
                     inView={inView}
                     delay={gi * 0.08 + si * 0.05}
                     borderHover={group.borderHover}

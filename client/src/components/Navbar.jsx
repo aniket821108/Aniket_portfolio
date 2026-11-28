@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { Menu, X, Github, FileDown } from 'lucide-react';
+import BrandLogo from './ui/BrandLogo';
 
 const RESUME_URL = 'https://drive.google.com/file/d/1-lhUbFMlgic3UXMZFDqSfXojE0P5Ybw-/view';
 
@@ -43,10 +44,7 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <Link to="hero" smooth duration={600} className="cursor-pointer select-none flex-shrink-0">
-          <span className="font-display font-extrabold text-xl tracking-tight">
-            <span className="gradient-text">AK</span>
-            <span className="text-text-muted font-mono text-xs ml-2">{'{ dev }'}</span>
-          </span>
+          <BrandLogo />
         </Link>
 
         {/* Desktop Nav */}

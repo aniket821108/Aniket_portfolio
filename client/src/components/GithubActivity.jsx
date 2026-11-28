@@ -18,54 +18,55 @@ const GITHUB_USERNAME = 'aniket821108';
 const FALLBACK_REPOS = [
   {
     id: 1,
+    name: 'LOCAL_NEWS_APP',
+    description:
+      'Cross-platform editorial news reader built with React Native, Expo, TypeScript, offline caching, and dark/light themes.',
+    language: 'TypeScript',
+    stargazers_count: 0,
+    forks_count: 0,
+    html_url: 'https://github.com/aniket821108/LOCAL_NEWS_APP',
+    updated_at: '2026-11-28T18:12:51Z',
+  },
+  {
+    id: 2,
+    name: 'Voice-Verified-Intelligent-Operating-System-eXecutor',
+    description:
+      'VYRONIX — Voice-authenticated AI desktop automation combining speaker verification, OS execution, and human-in-the-loop approval.',
+    language: 'Python',
+    stargazers_count: 0,
+    forks_count: 0,
+    html_url:
+      'https://github.com/aniket821108/Voice-Verified-Intelligent-Operating-System-eXecutor',
+    updated_at: '2026-11-25T12:00:00Z',
+  },
+  {
+    id: 3,
     name: 'Indilex',
     description:
       'Indian Legal Event Extraction Dataset & Benchmark over 762+ High Court judgments benchmarking 4 open-source LLMs.',
-    language: 'Python',
+    language: 'Jupyter Notebook',
     stargazers_count: 0,
     forks_count: 0,
     html_url: 'https://github.com/aniket821108/Indilex',
     updated_at: '2026-11-05T12:00:00Z',
   },
   {
-    id: 2,
-    name: 'Aerial-LandCover-Segmentation-Mizoram',
-    description:
-      'Unsupervised Domain Adaptation with DeepLabV3+ & GDAL Geospatial Engine on LoveDA benchmark for rural Mizoram.',
-    language: 'Jupyter Notebook',
-    stargazers_count: 0,
-    forks_count: 0,
-    html_url:
-      'https://github.com/aniket821108/Aerial-LandCover-Segmentation-Mizoram',
-    updated_at: '2026-11-04T10:00:00Z',
-  },
-  {
-    id: 3,
-    name: 'ecommerce-churn-prediction',
-    description:
-      'Production MERN microservices platform with integrated Python ML customer churn prediction engine.',
-    language: 'JavaScript',
-    stargazers_count: 0,
-    forks_count: 0,
-    html_url: 'https://github.com/aniket821108/ecommerce-churn-prediction',
-    updated_at: '2026-11-01T12:39:00Z',
-  },
-  {
     id: 4,
-    name: 'Aniket_portfolio',
+    name: 'EShop_AI_Powered_E_Commerce_Platform',
     description:
-      'Modern high-performance developer portfolio with Three.js 3D hero, glassmorphic UI, and Vite/React.',
+      'Production MERN e-commerce platform with integrated XGBoost ML customer churn prediction engine and Razorpay checkout.',
     language: 'JavaScript',
     stargazers_count: 0,
     forks_count: 0,
-    html_url: 'https://github.com/aniket821108/Aniket_portfolio',
-    updated_at: '2026-11-11T03:00:00Z',
+    html_url: 'https://github.com/aniket821108/EShop_AI_Powered_E_Commerce_Platform',
+    updated_at: '2026-11-01T12:39:00Z',
   },
 ];
 
 const LANG_COLORS = {
   Python: 'bg-blue-400',
   JavaScript: 'bg-yellow-400',
+  TypeScript: 'bg-sky-400',
   'Jupyter Notebook': 'bg-orange-400',
   CSS: 'bg-indigo-400',
   HTML: 'bg-red-400',
@@ -82,7 +83,7 @@ export default function GithubActivity() {
   });
   const [repos, setRepos] = useState(FALLBACK_REPOS);
   const [latestEvent, setLatestEvent] = useState({
-    repo: 'aniket821108/ecommerce-churn-prediction',
+    repo: 'aniket821108/LOCAL_NEWS_APP',
     date: 'Recently active',
     type: 'PushEvent',
   });
