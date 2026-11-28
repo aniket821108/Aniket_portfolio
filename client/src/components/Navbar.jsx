@@ -4,7 +4,7 @@ import { Link } from 'react-scroll';
 import { Menu, X, Github, FileDown } from 'lucide-react';
 import BrandLogo from './ui/BrandLogo';
 
-const RESUME_URL = 'https://drive.google.com/file/d/1-lhUbFMlgic3UXMZFDqSfXojE0P5Ybw-/view';
+const RESUME_URL = 'https://drive.google.com/file/d/1CtBGMVDOIchXxkcpVCnsiqMew4sN006b/view?usp=sharing';
 
 const NAV_LINKS = [
   { label: 'About', to: 'about' },

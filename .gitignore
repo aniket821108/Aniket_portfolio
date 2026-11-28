@@ -13,3 +13,6 @@ client/.env
 dist/
 client/dist/
 .DS_Store
+
+# Temporary local files
+temp/
