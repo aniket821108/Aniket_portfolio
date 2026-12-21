@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Trophy, Star, Code2 } from 'lucide-react';
+import { Trophy, Star, Code2, ExternalLink } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SectionTitle from './ui/SectionTitle';
 
@@ -29,6 +29,8 @@ const ACHIEVEMENTS = [
     badge: '200+ Solved',
     title: 'LeetCode Problem Solving',
     desc: 'Solved 200+ algorithmic coding problems on LeetCode, strengthening fluency in Data Structures, Algorithms, complexity analysis, and efficient problem-solving.',
+    link: 'https://leetcode.com/u/aniket821108/',
+    linkLabel: 'View LeetCode Profile',
     accent: 'from-emerald-500/20 to-teal-500/10',
     iconColor: 'text-emerald-400',
     iconBg: 'bg-emerald-500/10 group-hover:bg-emerald-500/20',
@@ -45,7 +47,7 @@ export default function Achievements() {
         <SectionTitle index={6} label="Achievements" inView={inView} />
 
         <div className="grid md:grid-cols-3 gap-6">
-          {ACHIEVEMENTS.map(({ icon: Icon, badge, title, desc, accent, iconColor, iconBg, badgeColor }, i) => (
+          {ACHIEVEMENTS.map(({ icon: Icon, badge, title, desc, link, linkLabel, accent, iconColor, iconBg, badgeColor }, i) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 36 }}
@@ -70,6 +72,17 @@ export default function Achievements() {
                   {title}
                 </h3>
                 <p className="font-body text-text-secondary text-sm leading-relaxed">{desc}</p>
+                {link && (
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-4 inline-flex items-center gap-1.5 font-mono text-xs ${badgeColor} hover:underline transition-colors`}
+                  >
+                    {linkLabel || 'Verify Profile'}
+                    <ExternalLink size={12} />
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}

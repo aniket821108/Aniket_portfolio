@@ -44,7 +44,7 @@
 - **3D Interactive Hero (`Three.js` / `@react-three/fiber`)**: Lazy-loaded WebGL particle field and floating wireframe geometry over a dark `#050810` canvas with CSS fallback orbs and typewriter roles.
 - **Dark-Studio Branding & Custom `AK` Logo**: Vector SVG monogram ([`favicon.svg`](client/public/favicon.svg) & [`BrandLogo.jsx`](client/src/components/ui/BrandLogo.jsx)) paired with a studio-lit portrait card in the About section ([`About.jsx`](client/src/components/About.jsx)).
 - **Interactive Project Showcases**: Category filtering (`All`, `Mobile & Web`, `AI & Systems`, `Full-Stack`, `Machine Learning`), 3-tab screenshot/UI preview switchers ([`Projects.jsx`](client/src/components/Projects.jsx) & [`ProjectPreview.jsx`](client/src/components/previews/ProjectPreview.jsx)), and live GitHub repository telemetry ([`GithubActivity.jsx`](client/src/components/GithubActivity.jsx)).
-- **DSA & Achievements Showcase**: Features 200+ LeetCode problems solved, Smart India Hackathon 2024 nomination, Sci-Arena Hackathon finalist recognition, and 7.67 CGPA at NIT Mizoram ([`About.jsx`](client/src/components/About.jsx), [`Achievements.jsx`](client/src/components/Achievements.jsx), [`Education.jsx`](client/src/components/Education.jsx)).
+- **DSA & Achievements Showcase**: Features [200+ LeetCode problems solved](https://leetcode.com/u/aniket821108/), Smart India Hackathon 2024 nomination, Sci-Arena Hackathon finalist recognition, and 7.67 CGPA at NIT Mizoram ([`About.jsx`](client/src/components/About.jsx), [`Achievements.jsx`](client/src/components/Achievements.jsx), [`Education.jsx`](client/src/components/Education.jsx)).
 - **Production Security & Resilience**: Express API with `helmet`, CORS origin rules, `express-rate-limit`, `express-validator`, MongoDB Atlas fallback merging, and optional Nodemailer SMTP alerts.
 
 ---
@@ -383,5 +383,5 @@ Example `POST /api/contact` body:
 ---
 
 <div align="center">
-  <sub>Built by <a href="https://github.com/aniket821108">Aniket Kumar</a> · <a href="https://www.linkedin.com/in/aniket-kumar-1225a7284/">LinkedIn</a> · <a href="https://aniket-portfolio-sable-rho.vercel.app/">Live Portfolio</a></sub>
+  <sub>Built by <a href="https://github.com/aniket821108">Aniket Kumar</a> · <a href="https://www.linkedin.com/in/aniket-kumar-1225a7284/">LinkedIn</a> · <a href="https://leetcode.com/u/aniket821108/">LeetCode</a> · <a href="https://aniket-portfolio-sable-rho.vercel.app/">Live Portfolio</a></sub>
 </div>

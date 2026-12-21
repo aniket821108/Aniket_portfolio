@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
-import { Github, Linkedin, Mail, Heart, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Code2, Mail, Heart, ArrowUp } from 'lucide-react';
 import BrandLogo from './ui/BrandLogo';
 
 const LINKS = [
@@ -13,6 +13,11 @@ const LINKS = [
     icon: Linkedin,
     href: 'https://www.linkedin.com/in/aniket-kumar-1225a7284/',
     label: 'LinkedIn',
+  },
+  {
+    icon: Code2,
+    href: 'https://leetcode.com/u/aniket821108/',
+    label: 'LeetCode',
   },
   {
     icon: Mail,

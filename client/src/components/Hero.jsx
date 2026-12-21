@@ -9,6 +9,7 @@ import {
   Terminal,
   Sparkles,
   FileDown,
+  Code2,
 } from 'lucide-react';
 
 // Lazy-load the 3D scene so it doesn't block first paint
@@ -77,6 +78,11 @@ const SOCIAL = [
     icon: Linkedin,
     href: 'https://www.linkedin.com/in/aniket-kumar-1225a7284/',
     label: 'LinkedIn',
+  },
+  {
+    icon: Code2,
+    href: 'https://leetcode.com/u/aniket821108/',
+    label: 'LeetCode',
   },
   {
     icon: Mail,
@@ -191,7 +197,7 @@ export default function Hero() {
           {/* Social links */}
           <motion.div
             variants={fadeUp}
-            className="flex items-center justify-center gap-6"
+            className="flex flex-wrap items-center justify-center gap-6"
           >
             {SOCIAL.map(({ icon: Icon, href, label }) => (
               <a

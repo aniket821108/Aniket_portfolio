@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Github, Mail, Loader2, CheckCircle2 } from 'lucide-react';
+import { Send, Github, Code2, Mail, Loader2, CheckCircle2 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SectionTitle from './ui/SectionTitle';
@@ -88,6 +88,12 @@ export default function Contact() {
                 label: 'GitHub',
                 value: 'aniket821108',
                 href: 'https://github.com/aniket821108',
+              },
+              {
+                icon: Code2,
+                label: 'LeetCode',
+                value: 'aniket821108 · 200+ Solved',
+                href: 'https://leetcode.com/u/aniket821108/',
               },
               {
                 icon: Mail,

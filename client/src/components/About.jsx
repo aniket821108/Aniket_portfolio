@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Code2, Brain, Cpu, GraduationCap, MapPin } from 'lucide-react';
+import { Code2, Brain, Cpu, GraduationCap, MapPin, ExternalLink } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SectionTitle from './ui/SectionTitle';
 import GlassCard from './ui/GlassCard';
@@ -64,12 +64,29 @@ export default function About() {
               {[
                 { value: '2+', label: 'Years Coding' },
                 { value: '6', label: 'Featured Projects' },
-                { value: '200+', label: 'LeetCode Solved' },
+                { value: '200+', label: 'LeetCode Solved', href: 'https://leetcode.com/u/aniket821108/' },
                 { value: '2', label: 'IIT Internships' },
-              ].map(({ value, label }) => (
+              ].map(({ value, label, href }) => (
                 <div key={label}>
-                  <p className="font-display font-bold text-3xl gradient-text">{value}</p>
-                  <p className="font-body text-text-muted text-sm mt-0.5">{label}</p>
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block"
+                    >
+                      <p className="font-display font-bold text-3xl gradient-text">{value}</p>
+                      <p className="font-body text-text-muted group-hover:text-accent-light text-sm mt-0.5 inline-flex items-center gap-1 transition-colors">
+                        {label}
+                        <ExternalLink size={11} />
+                      </p>
+                    </a>
+                  ) : (
+                    <>
+                      <p className="font-display font-bold text-3xl gradient-text">{value}</p>
+                      <p className="font-body text-text-muted text-sm mt-0.5">{label}</p>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
