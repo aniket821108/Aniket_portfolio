@@ -12,6 +12,9 @@ function createTransporter() {
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port: Number(process.env.SMTP_PORT) || 587,
     secure: Number(process.env.SMTP_PORT) === 465,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 10000,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
@@ -103,30 +106,32 @@ exports.submitContact = async (req, res) => {
     if (transporter) {
       const ownerEmail = process.env.OWNER_EMAIL || process.env.SMTP_USER;
 
-      // 1. Notify owner
-      try {
-        await transporter.sendMail({
-          from: `"Portfolio Contact" <${process.env.SMTP_USER}>`,
-          replyTo: `"${name}" <${email}>`,
-          to: ownerEmail,
-          subject: `[Portfolio] ${subject} — from ${name}`,
-          html: ownerEmailHtml({ name, email, subject, message, timestamp }),
-        });
-      } catch (mailErr) {
-        console.error('Owner email notification failed (non-fatal):', mailErr.message);
-      }
+      await Promise.allSettled([
+        // 1. Notify owner
+        transporter
+          .sendMail({
+            from: `"Portfolio Contact" <${process.env.SMTP_USER}>`,
+            replyTo: `"${name}" <${email}>`,
+            to: ownerEmail,
+            subject: `[Portfolio] ${subject} — from ${name}`,
+            html: ownerEmailHtml({ name, email, subject, message, timestamp }),
+          })
+          .catch((mailErr) => {
+            console.error('Owner email notification failed (non-fatal):', mailErr.message);
+          }),
 
-      // 2. Confirmation to visitor
-      try {
-        await transporter.sendMail({
-          from: `"Aniket Kumar" <${process.env.SMTP_USER}>`,
-          to: email,
-          subject: `Re: ${subject} — Message Received!`,
-          html: visitorEmailHtml({ name, subject }),
-        });
-      } catch (mailErr) {
-        console.error('Visitor confirmation email failed (non-fatal):', mailErr.message);
-      }
+        // 2. Confirmation to visitor
+        transporter
+          .sendMail({
+            from: `"Aniket Kumar" <${process.env.SMTP_USER}>`,
+            to: email,
+            subject: `Re: ${subject} — Message Received!`,
+            html: visitorEmailHtml({ name, subject }),
+          })
+          .catch((mailErr) => {
+            console.error('Visitor confirmation email failed (non-fatal):', mailErr.message);
+          }),
+      ]);
     } else {
       console.warn('SMTP not configured — skipping email notifications. Message saved to DB.');
     }

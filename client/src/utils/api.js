@@ -25,23 +25,31 @@ function getBaseURL() {
     return '/api';
   }
   // In production outside Render (e.g. Vercel), default to the live Render backend
-  return 'https://aniket-portfolio-1-2585.onrender.com/api';
+  return 'https://aniket-portfolio-u5zu.onrender.com/api';
 }
 
 const api = axios.create({
   baseURL: getBaseURL(),
   headers: { 'Content-Type': 'application/json' },
-  timeout: 30000, // 30s — reasonable for Render cold starts
+  timeout: 50000, // 50s — allow Render free-tier cold starts
 });
 
 // Response interceptor for consistent error handling
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message =
+    let message =
       error.response?.data?.message ||
-      error.message ||
-      'Something went wrong';
+      error.response?.data?.errors?.[0]?.msg;
+    if (!message) {
+      if (error.code === 'ECONNABORTED') {
+        message = 'Server is waking up or timed out. Please retry in a few seconds or email directly.';
+      } else if (!error.response) {
+        message = 'Contact server is temporarily unreachable. Please try again shortly or email directly.';
+      } else {
+        message = error.message || 'Something went wrong';
+      }
+    }
     return Promise.reject(new Error(message));
   }
 );

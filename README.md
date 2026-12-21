@@ -14,7 +14,7 @@
     <a href="https://aniket-portfolio-sable-rho.vercel.app/">
       <img src="https://img.shields.io/badge/Live_Portfolio-Vercel-7c5af0?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Portfolio" />
     </a>
-    <a href="https://aniket-portfolio-1-2585.onrender.com/api/health">
+    <a href="https://aniket-portfolio-u5zu.onrender.com/api/health">
       <img src="https://img.shields.io/badge/Backend_API-Render-22d3ee?style=for-the-badge&logo=render&logoColor=050810" alt="Backend API" />
     </a>
     <img src="https://img.shields.io/badge/React-18.3-61dafb?style=for-the-badge&logo=react&logoColor=050810" alt="React 18" />

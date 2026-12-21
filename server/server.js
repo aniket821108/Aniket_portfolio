@@ -30,32 +30,44 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // CORS — explicit allowed origins
+const extraEnvOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 const allowedOrigins = [
   'https://aniket-portfolio-sable-rho.vercel.app',
+  'https://aniket-portfolio-u5zu.onrender.com',
   'https://aniket-portfolio-1-2585.onrender.com',
-  process.env.CLIENT_URL,
+  ...extraEnvOrigins,
   'http://localhost:5173',
   'http://localhost:5174',
-].filter(Boolean);
+];
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (mobile apps, curl, same-origin, server-to-server)
-      if (!origin) return callback(null, true);
-      if (
-        allowedOrigins.includes(origin) ||
-        origin.endsWith('.vercel.app') ||
-        origin.endsWith('.onrender.com')
-      ) {
-        return callback(null, true);
-      }
-      return callback(new Error(`CORS: origin ${origin} not allowed`));
-    },
-    methods: ['GET', 'POST'],
-    credentials: true,
-  })
-);
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no origin (mobile apps, curl, same-origin, server-to-server)
+    if (!origin) return callback(null, true);
+    const normalized = origin.toLowerCase();
+    if (
+      allowedOrigins.includes(origin) ||
+      normalized.endsWith('.vercel.app') ||
+      normalized.endsWith('.onrender.com')
+    ) {
+      return callback(null, true);
+    }
+    const err = new Error(`CORS: origin ${origin} not allowed`);
+    err.statusCode = 403;
+    return callback(err);
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-key'],
+  credentials: true,
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Logging (dev only)
 if (process.env.NODE_ENV !== 'production') {
@@ -66,11 +78,13 @@ if (process.env.NODE_ENV !== 'production') {
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100,
+  skip: (req) => req.method === 'OPTIONS',
   message: { success: false, message: 'Too many requests, please try again later.' },
 });
 const contactLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
   max: 10,
+  skip: (req) => req.method === 'OPTIONS',
   message: { success: false, message: 'Too many contact submissions, please try later.' },
 });
 app.use('/api', limiter);

@@ -37,12 +37,17 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const { ref, inView } = useScrollAnimation();
 
-  const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+  const set = (field) => (e) => {
+    if (submitError) setSubmitError('');
+    setForm((f) => ({ ...f, [field]: e.target.value }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
     const errs = validate(form);
     setErrors(errs);
     if (Object.keys(errs).length) return;
@@ -54,7 +59,9 @@ export default function Contact() {
       setForm(EMPTY);
       toast.success("Message sent! I'll get back to you soon. 🚀");
     } catch (err) {
-      toast.error(err.message || 'Failed to send. Please try again.');
+      const msg = err.message || 'Failed to send. Please try again.';
+      setSubmitError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -98,8 +105,8 @@ export default function Contact() {
               {
                 icon: Mail,
                 label: 'Email',
-                value: 'Drop a message →',
-                href: '#contact',
+                value: 'aniketkumar821108@gmail.com',
+                href: 'mailto:aniketkumar821108@gmail.com',
               },
             ].map(({ icon: Icon, label, value, href }) => (
               <a
@@ -215,6 +222,17 @@ export default function Contact() {
                     </>
                   )}
                 </button>
+                {submitError && (
+                  <div className="rounded-xl border border-red-400/20 bg-red-500/10 p-3.5 text-xs font-body text-text-secondary flex flex-col gap-1.5">
+                    <p className="text-red-400 font-medium">{submitError}</p>
+                    <a
+                      href={`mailto:aniketkumar821108@gmail.com?subject=${encodeURIComponent(form.subject || 'Portfolio Contact')}&body=${encodeURIComponent(`${form.message}${form.name ? `\n\n— ${form.name} (${form.email})` : ''}`)}`}
+                      className="text-accent-light hover:underline font-mono inline-flex items-center gap-1 w-fit"
+                    >
+                      Send directly via email app →
+                    </a>
+                  </div>
+                )}
               </form>
             )}
           </motion.div>
