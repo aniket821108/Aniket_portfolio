@@ -64,6 +64,7 @@ export default function About() {
               {[
                 { value: '2+', label: 'Years Coding' },
                 { value: '6', label: 'Featured Projects' },
+                { value: '200+', label: 'LeetCode Solved' },
                 { value: '2', label: 'IIT Internships' },
               ].map(({ value, label }) => (
                 <div key={label}>

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Trophy, Star } from 'lucide-react';
+import { Trophy, Star, Code2 } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SectionTitle from './ui/SectionTitle';
 
@@ -24,6 +24,16 @@ const ACHIEVEMENTS = [
     iconBg: 'bg-cyan-500/10 group-hover:bg-cyan-500/20',
     badgeColor: 'text-cyan-accent',
   },
+  {
+    icon: Code2,
+    badge: '200+ Solved',
+    title: 'LeetCode Problem Solving',
+    desc: 'Solved 200+ algorithmic coding problems on LeetCode, strengthening fluency in Data Structures, Algorithms, complexity analysis, and efficient problem-solving.',
+    accent: 'from-emerald-500/20 to-teal-500/10',
+    iconColor: 'text-emerald-400',
+    iconBg: 'bg-emerald-500/10 group-hover:bg-emerald-500/20',
+    badgeColor: 'text-emerald-400',
+  },
 ];
 
 export default function Achievements() {
@@ -34,7 +44,7 @@ export default function Achievements() {
       <div className="max-w-6xl mx-auto">
         <SectionTitle index={6} label="Achievements" inView={inView} />
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {ACHIEVEMENTS.map(({ icon: Icon, badge, title, desc, accent, iconColor, iconBg, badgeColor }, i) => (
             <motion.div
               key={title}

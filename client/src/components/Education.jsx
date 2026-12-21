@@ -9,7 +9,7 @@ const EDUCATION = [
     institution: 'National Institute of Technology, Mizoram',
     period: '2023 – Present',
     location: 'Mizoram, India',
-    score: 'CGPA: 7.58 (Till 6th Semester)',
+    score: 'CGPA: 7.67 (Till 7th Semester)',
     type: 'Undergraduate',
     highlights: [
       'Relevant Coursework: Data Structures & Algorithms, Machine Learning, Database Systems, Operating Systems, Computer Networks, Compiler Design',
