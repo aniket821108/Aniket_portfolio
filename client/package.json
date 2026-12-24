@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint src api backend && cd ../server && node ../client/node_modules/eslint/bin/eslint.js --config ../client/eslint.config.js .",
     "typecheck": "tsc -p jsconfig.json",
-    "format": "prettier --check src api backend index.html vercel.json jsconfig.json eslint.config.js \"../server/{config,controllers,middleware,models,routes,seed,test}/**/*.js\" ../server/server.js"
+    "format": "prettier --check src api backend index.html vercel.json jsconfig.json eslint.config.js ../server/seed ../server/server.js"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

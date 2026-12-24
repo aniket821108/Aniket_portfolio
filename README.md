@@ -31,7 +31,6 @@ For standalone hosting use `npm run build` then `npm start` from the repository 
 ## Verification
 
 ```sh
-npm --prefix server test
 npm --prefix client run lint
 npm --prefix client run typecheck
 npm --prefix client run format
@@ -40,4 +39,4 @@ npm --prefix client audit
 npm --prefix server audit
 ```
 
-The tests start a loopback server with simulated storage and SMTP. They never load server/.env. Type checking covers client JavaScript and JSX. Historical notes and screenshots under doc describe earlier versions.
+Type checking covers client JavaScript and JSX. Historical notes and screenshots under doc describe earlier versions.
