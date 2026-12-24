@@ -14,7 +14,7 @@ services:
       - key: ADMIN_API_KEY
         sync: false
       - key: CLIENT_URL
-        value: https://aniket-portfolio-1-2585.onrender.com
+        value: https://aniket-portfolio-sable-rho.vercel.app,https://aniket-portfolio-3t3r18x4o-aniketkumar821108-gmailcoms-projects.vercel.app
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
