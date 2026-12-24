@@ -102,7 +102,25 @@ app.get("*", (req, res, next) => {
 });
 app.use(require("./middleware/errorHandler"));
 if (require.main === module) {
-  connectDB();
-  app.listen(process.env.PORT || 5000, "0.0.0.0");
+  const port = Number(process.env.PORT || 5000);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    console.error("PORT must be a number between 1 and 65535.");
+    process.exitCode = 1;
+  } else {
+    const server = app.listen(port, "0.0.0.0", () => {
+      console.log(`Portfolio API listening on port ${port}.`);
+      connectDB();
+    });
+    server.on("error", (error) => {
+      if (error.code === "EADDRINUSE") {
+        console.error(
+          `Port ${port} is already in use. Stop the other server and restart this one.`,
+        );
+      } else {
+        console.error("Portfolio API failed to start.", error.code);
+      }
+      process.exitCode = 1;
+    });
+  }
 }
 module.exports = app;
