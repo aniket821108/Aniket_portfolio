@@ -1,32 +1,14 @@
-const errorHandler = (err, req, res, next) => {
-  console.error(`[ERROR] ${err.message}`);
-
-  let statusCode = err.statusCode || 500;
-  let message = err.message || 'Internal Server Error';
-
-  // Mongoose bad ObjectId
-  if (err.name === 'CastError') {
-    statusCode = 404;
-    message = 'Resource not found';
-  }
-
-  // Mongoose validation error
-  if (err.name === 'ValidationError') {
-    statusCode = 400;
-    message = Object.values(err.errors).map((e) => e.message).join(', ');
-  }
-
-  // Mongoose duplicate key
-  if (err.code === 11000) {
-    statusCode = 400;
-    message = 'Duplicate field value entered';
-  }
-
-  res.status(statusCode).json({
+module.exports = function errorHandler(err, req, res, next) {
+  if (res.headersSent) return next(err);
+  const messages = {
+    400: "Invalid request.",
+    404: "Not found.",
+    413: "Request too large.",
+    415: "Unsupported content type.",
+  };
+  const status = Object.hasOwn(messages, err.status) ? err.status : 500;
+  res.status(status).json({
     success: false,
-    message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    message: messages[status] || "Service unavailable.",
   });
 };
-
-module.exports = errorHandler;

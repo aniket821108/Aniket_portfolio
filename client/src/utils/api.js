@@ -1,61 +1,34 @@
-import axios from 'axios';
-
-/**
- * Determine the API base URL.
- *
- * - In development: Vite proxy forwards /api → localhost:5000 (see vite.config.js)
- * - In production: VITE_API_URL is set at build time on Vercel
- *
- * Handles both formats of VITE_API_URL:
- *   "https://backend.onrender.com"      → appends /api
- *   "https://backend.onrender.com/api"  → uses as-is
- */
-function getBaseURL() {
-  const envUrl = import.meta.env.VITE_API_URL;
-  if (envUrl) {
-    const cleaned = envUrl.replace(/\/+$/, '');
-    return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+/// <reference types="vite/client" />
+const base = (import.meta.env.VITE_API_URL || "")
+  .replace(/\/+$/, "")
+  .replace(/\/api$/, "");
+export const apiConfigured =
+  Boolean(base) || !location.hostname.endsWith(".vercel.app");
+export async function request(route, body = undefined) {
+  const response = await fetch(base + "/api/" + route, {
+    method: body ? "POST" : "GET",
+    redirect: "error",
+    credentials: "omit",
+    signal: AbortSignal.timeout(50000),
+    ...(body
+      ? {
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }
+      : {}),
+  });
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+    return {
+      success: false,
+      message:
+        {
+          400: "Check your email and use plain text without angle brackets.",
+          409: "This message was already submitted. Please wait before retrying.",
+          429: "Too many attempts. Please try again later.",
+        }[response.status] ||
+        "Message could not be saved. Please email me directly.",
+    };
   }
-  // When running on the same origin (both frontend & backend on Render), use relative /api
-  if (typeof window !== 'undefined' && window.location.hostname.includes('onrender.com')) {
-    return '/api';
-  }
-  // In local development, use the Vite proxy
-  if (import.meta.env.DEV) {
-    return '/api';
-  }
-  // In production outside Render (e.g. Vercel), default to the live Render backend
-  return 'https://aniket-portfolio-u5zu.onrender.com/api';
+  return result;
 }
-
-const api = axios.create({
-  baseURL: getBaseURL(),
-  headers: { 'Content-Type': 'application/json' },
-  timeout: 50000, // 50s — allow Render free-tier cold starts
-});
-
-// Response interceptor for consistent error handling
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    let message =
-      error.response?.data?.message ||
-      error.response?.data?.errors?.[0]?.msg;
-    if (!message) {
-      if (error.code === 'ECONNABORTED') {
-        message = 'Server is waking up or timed out. Please retry in a few seconds or email directly.';
-      } else if (!error.response) {
-        message = 'Contact server is temporarily unreachable. Please try again shortly or email directly.';
-      } else {
-        message = error.message || 'Something went wrong';
-      }
-    }
-    return Promise.reject(new Error(message));
-  }
-);
-
-export const fetchProjects = (params) => api.get('/projects', { params });
-export const fetchSkills = () => api.get('/skills');
-export const submitContactForm = (data) => api.post('/contact', data);
-
-export default api;

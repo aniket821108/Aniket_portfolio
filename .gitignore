@@ -1,18 +1,14 @@
-# Dependencies
 node_modules/
-client/node_modules/
-server/node_modules/
-
-# Environment Variables
 .env
-server/.env
-client/.env
-.env.example
-
-# Build outputs
+.env.*
+!.env.example
 dist/
-client/dist/
 .DS_Store
-
-# Temporary local files
 resume/
+*.zip
+*.log
+.vscode/
+Microsoft/Windows/PowerShell/ModuleAnalysisCache
+coverage/
+*.pem
+*.key

@@ -1,15 +1,15 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 const projectSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: [true, 'Title is required'],
+      required: [true, "Title is required"],
       trim: true,
     },
     description: {
       type: String,
-      required: [true, 'Description is required'],
+      required: [true, "Description is required"],
       trim: true,
     },
     longDescription: {
@@ -22,12 +22,12 @@ const projectSchema = new mongoose.Schema(
     },
     techStack: {
       type: [String],
-      required: [true, 'Tech stack is required'],
+      required: [true, "Tech stack is required"],
     },
     category: {
       type: String,
-      enum: ['fullstack', 'mobile', 'systems', 'ml', 'other'],
-      default: 'fullstack',
+      enum: ["fullstack", "mobile", "systems", "ml", "other"],
+      default: "fullstack",
     },
     githubUrl: String,
     liveUrl: String,
@@ -53,11 +53,11 @@ const projectSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['Completed', 'In Progress', 'Ongoing', 'Open Source'],
-      default: 'Completed',
+      enum: ["Completed", "In Progress", "Ongoing", "Open Source"],
+      default: "Completed",
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-module.exports = mongoose.model('Project', projectSchema);
+module.exports = mongoose.model("Project", projectSchema);

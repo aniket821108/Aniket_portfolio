@@ -1,140 +1,96 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const morgan = require('morgan');
-const rateLimit = require('express-rate-limit');
-const path = require('path');
-
-const fs = require('fs');
-
-const connectDB = require('./config/db');
-const contactRoutes = require('./routes/contactRoutes');
-const projectRoutes = require('./routes/projectRoutes');
-const skillRoutes = require('./routes/skillRoutes');
-const errorHandler = require('./middleware/errorHandler');
-
-// Connect to MongoDB
-connectDB();
-
+const path = require("node:path");
+if (require.main === module)
+  require("dotenv").config({ path: path.join(__dirname, ".env") });
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+const { rateLimit } = require("express-rate-limit");
+const connectDB = require("./config/db");
 const app = express();
-app.set('trust proxy', 1);
-// Security & parsing
+const production = process.env.NODE_ENV === "production";
+app.set(
+  "trust proxy",
+  Number(
+    process.env.TRUST_PROXY_HOPS ?? (process.env.RENDER === "true" ? 1 : 0),
+  ),
+);
+app.set("query parser", "simple");
 app.use(
   helmet({
-    contentSecurityPolicy: false,
-    crossOriginEmbedderPolicy: false,
-  })
-);
-app.use(express.json({ limit: '10kb' }));
-app.use(express.urlencoded({ extended: true }));
-
-// CORS — explicit allowed origins
-const extraEnvOrigins = (process.env.CLIENT_URL || '')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
-
-const allowedOrigins = [
-  'https://aniket-portfolio-sable-rho.vercel.app',
-  'https://aniket-portfolio-u5zu.onrender.com',
-  'https://aniket-portfolio-1-2585.onrender.com',
-  ...extraEnvOrigins,
-  'http://localhost:5173',
-  'http://localhost:5174',
-];
-
-const corsOptions = {
-  origin: (origin, callback) => {
-    // Allow requests with no origin (mobile apps, curl, same-origin, server-to-server)
-    if (!origin) return callback(null, true);
-    const normalized = origin.toLowerCase();
-    if (
-      allowedOrigins.includes(origin) ||
-      normalized.endsWith('.vercel.app') ||
-      normalized.endsWith('.onrender.com')
-    ) {
-      return callback(null, true);
-    }
-    const err = new Error(`CORS: origin ${origin} not allowed`);
-    err.statusCode = 403;
-    return callback(err);
-  },
-  methods: ['GET', 'POST', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-key'],
-  credentials: true,
-  optionsSuccessStatus: 204,
-};
-
-app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
-
-// Logging (dev only)
-if (process.env.NODE_ENV !== 'production') {
-  app.use(morgan('dev'));
-}
-
-// Rate limiting
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100,
-  skip: (req) => req.method === 'OPTIONS',
-  message: { success: false, message: 'Too many requests, please try again later.' },
-});
-const contactLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000, // 1 hour
-  max: 10,
-  skip: (req) => req.method === 'OPTIONS',
-  message: { success: false, message: 'Too many contact submissions, please try later.' },
-});
-app.use('/api', limiter);
-
-// Routes
-app.use('/api/contact', contactLimiter, contactRoutes);
-app.use('/api/projects', projectRoutes);
-app.use('/api/skills', skillRoutes);
-
-// Health check
-app.get('/api/health', (req, res) =>
-  res.json({ success: true, message: 'API is running', env: process.env.NODE_ENV })
-);
-
-// Serve frontend static build if client/dist exists
-const clientDistPath = path.join(__dirname, '../client/dist');
-if (fs.existsSync(clientDistPath)) {
-  console.log(`📁 Serving client static build from ${clientDistPath}`);
-  app.use(express.static(clientDistPath));
-
-  // SPA catch-all: send index.html for all non-API GET requests
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) {
-      return next();
-    }
-    res.sendFile(path.join(clientDistPath, 'index.html'));
-  });
-} else {
-  // Fallback root endpoint if frontend is not built
-  app.get('/', (req, res) => {
-    res.json({
-      success: true,
-      name: 'Aniket Kumar — Developer Portfolio API',
-      status: 'online',
-      message: 'Backend API is running. Client build not found in client/dist.',
-      endpoints: {
-        health: '/api/health',
-        projects: '/api/projects',
-        skills: '/api/skills',
-        contact: 'POST /api/contact',
+    contentSecurityPolicy: {
+      directives: {
+        "script-src": ["'self'"],
+        "style-src": ["'self'"],
+        "frame-ancestors": ["'none'"],
+        "upgrade-insecure-requests": production ? [] : null,
       },
-      frontendUrl: 'https://aniket-portfolio-sable-rho.vercel.app',
-    });
+    },
+  }),
+);
+const origins = new Set(
+  (process.env.CLIENT_URL || "")
+    .split(",")
+    .map((s) => s.trim().replace(/\/$/, ""))
+    .filter(Boolean),
+);
+if (!production)
+  for (const host of ["localhost", "127.0.0.1"])
+    for (const port of [5173, 5174, 5000])
+      origins.add("http://" + host + ":" + port);
+app.use(
+  "/api",
+  (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    const origin = req.get("Origin");
+    if (origin && !origins.has(origin))
+      return res
+        .status(403)
+        .json({ success: false, message: "Origin denied." });
+    next();
+  },
+  cors({
+    origin: true,
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type"],
+  }),
+);
+function limit(windowMs, max) {
+  return rateLimit({
+    windowMs,
+    max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      success: false,
+      message: "Too many requests. Please try again later.",
+    },
   });
 }
-
-// Global error handler
-app.use(errorHandler);
-
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, '0.0.0.0', () =>
-  console.log(`🚀 Server running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`)
+app.use("/api", limit(900000, 100));
+app.locals.contactLimiter = limit(3600000, 10);
+app.use(
+  "/api/contact",
+  app.locals.contactLimiter,
+  express.json({ limit: "12kb", inflate: false }),
+  require("./routes/contactRoutes"),
 );
+app.use("/api/projects", require("./routes/projectRoutes"));
+app.use("/api/skills", require("./routes/skillRoutes"));
+app.get("/api/health", (_req, res) =>
+  res.json({ success: true, message: "API is running" }),
+);
+app.use("/api", (_req, res) =>
+  res.status(404).json({ success: false, message: "Route not found." }),
+);
+const dist = path.join(__dirname, "../client/dist");
+app.use(express.static(dist, { redirect: false }));
+app.get("*", (req, res, next) => {
+  if (path.extname(req.path) || !req.accepts("html")) return next();
+  res.status(404).sendFile(path.join(dist, "index.html"));
+});
+app.use(require("./middleware/errorHandler"));
+if (require.main === module) {
+  connectDB();
+  app.listen(process.env.PORT || 5000, "0.0.0.0");
+}
+module.exports = app;

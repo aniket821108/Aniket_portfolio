@@ -1,41 +1,43 @@
-const Project = require('../models/Project');
-const Skill = require('../models/Skill');
-
-// @desc   Get all projects
-// @route  GET /api/projects
-exports.getProjects = async (req, res) => {
+const Project = require("../models/Project");
+const Skill = require("../models/Skill");
+exports.getProjects = async (req, res, next) => {
+  const { category, featured } = req.query;
+  if (
+    category !== undefined &&
+    !Project.schema.path("category").enumValues.includes(category)
+  )
+    return res
+      .status(400)
+      .json({ success: false, message: "Invalid category." });
+  const filter = {};
+  if (category) filter.category = category;
+  if (featured === "true") filter.featured = true;
   try {
-    const { featured, category } = req.query;
-    const filter = {};
-    if (featured === 'true') filter.featured = true;
-    if (category) filter.category = category;
-
-    const projects = await Project.find(filter).sort({ order: 1, createdAt: -1 });
-    res.json({ success: true, count: projects.length, data: projects });
+    const data = await Project.find(filter).sort({ order: 1, createdAt: -1 });
+    res.json({ success: true, count: data.length, data });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    next(error);
   }
 };
-
-// @desc   Get single project
-// @route  GET /api/projects/:id
-exports.getProject = async (req, res) => {
+exports.getProject = async (req, res, next) => {
   try {
-    const project = await Project.findById(req.params.id);
-    if (!project) return res.status(404).json({ success: false, message: 'Project not found' });
-    res.json({ success: true, data: project });
+    const data = /^[a-f\d]{24}$/i.test(req.params.id)
+      ? await Project.findById(req.params.id)
+      : null;
+    if (!data)
+      return res
+        .status(404)
+        .json({ success: false, message: "Project not found." });
+    res.json({ success: true, data });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    next(error);
   }
 };
-
-// @desc   Get all skills
-// @route  GET /api/skills
-exports.getSkills = async (req, res) => {
+exports.getSkills = async (req, res, next) => {
   try {
-    const skills = await Skill.find().sort({ category: 1, order: 1 });
-    res.json({ success: true, count: skills.length, data: skills });
+    const data = await Skill.find().sort({ category: 1, order: 1 });
+    res.json({ success: true, count: data.length, data });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    next(error);
   }
 };

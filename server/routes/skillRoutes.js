@@ -1,7 +1,7 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const { getSkills } = require('../controllers/projectController');
+const { getSkills } = require("../controllers/projectController");
 
-router.get('/', getSkills);
+router.get("/", getSkills);
 
 module.exports = router;
