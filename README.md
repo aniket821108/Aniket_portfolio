@@ -10,9 +10,15 @@ The six curated projects are bundled with the client. An available database can 
 
 ## Production
 
-Run `npm run build` then `npm start`. The Render blueprint describes a single service. Confirm the actual service address and update the deployment's `CLIENT_URL` to the exact frontend origin, including scheme and port if applicable. Multiple origins may be separated with commas. Use HTTPS and `NODE_ENV=production`. Set `TRUST_PROXY_HOPS` only for a known proxy topology. The default is one on Render and zero elsewhere.
+### Vercel
 
-For a separate Vercel frontend use the client directory, set the public build variable `VITE_API_URL` to the deployed HTTPS backend origin, and include the Vercel origin in the backend allowlist. Rebuild after changes. Leave this variable empty for same-origin hosting. Verify `GET /api/health` and `GET /api/projects` separately. The health endpoint checks only the HTTP process. Update canonical and social URLs, sitemap and robots.txt if the public domain changes.
+Set the project root to `client`, select Vite, build with `npm run build` and serve `dist`. Vercel deploys the Node functions under `client/api`. Both the functions and the local Express server use `client/backend`. The browser calls /api on its own domain. Remove the obsolete VITE_API_URL setting.
+
+In Vercel Project Settings, add the server variables in `client/.env.example` to Production and redeploy. Use a hosted MongoDB URI accessible to the functions. Never prefix credentials with VITE_. Local server/.env stays on your computer. Only provide preview deployments with separate non-production secrets if needed.
+
+Verify /api/health returns JSON. Without MongoDB the site uses the bundled projects and contact returns 503. Validate the database with /api/skills. Email requires the SMTP settings below.
+
+For standalone hosting use `npm run build` then `npm start` from the repository root. Set CLIENT_URL to the exact trusted frontend origins separated by commas.
 
 ## Contact and privacy
 

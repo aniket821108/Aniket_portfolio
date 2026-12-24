@@ -7,9 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src && cd ../server && node ../client/node_modules/eslint/bin/eslint.js --config ../client/eslint.config.js .",
+    "lint": "eslint src api backend && cd ../server && node ../client/node_modules/eslint/bin/eslint.js --config ../client/eslint.config.js .",
     "typecheck": "tsc -p jsconfig.json",
-    "format": "prettier --check src index.html vercel.json jsconfig.json eslint.config.js \"../server/{config,controllers,middleware,models,routes,seed,test}/**/*.js\" ../server/server.js"
+    "format": "prettier --check src api backend index.html vercel.json jsconfig.json eslint.config.js \"../server/{config,controllers,middleware,models,routes,seed,test}/**/*.js\" ../server/server.js"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
@@ -22,7 +22,14 @@
     "react-router-dom": "^7.18.3",
     "react-scroll": "^1.9.0",
     "react-toastify": "^10.0.5",
-    "three": "^0.185.1"
+    "three": "^0.185.1",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "express-validator": "^7.1.0",
+    "helmet": "^7.1.0",
+    "mongoose": "^9.13.6",
+    "nodemailer": "^11.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

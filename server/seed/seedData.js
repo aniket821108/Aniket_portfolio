@@ -1,9 +1,9 @@
 require("dotenv").config({
   path: require("node:path").join(__dirname, "../.env"),
 });
-const mongoose = require("mongoose");
-const Project = require("../models/Project");
-const Skill = require("../models/Skill");
+
+const Project = require("../../client/backend/models/Project");
+const Skill = require("../../client/backend/models/Skill");
 
 const MONGO_URI =
   process.env.MONGO_URI || "mongodb://localhost:27017/portfolio";
@@ -268,7 +268,7 @@ const skills = [
 
 const seed = async () => {
   try {
-    await mongoose.connect(MONGO_URI);
+    await Project.db.openUri(MONGO_URI);
     console.log("Connected to MongoDB");
 
     await Project.deleteMany();

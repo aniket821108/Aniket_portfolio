@@ -2,9 +2,13 @@ const { test, before, after, mock } = require("node:test");
 const assert = require("node:assert/strict");
 const { once } = require("node:events");
 const { randomUUID } = require("node:crypto");
-const Contact = require("../models/Contact");
-const nodemailer = require("nodemailer");
+const Contact = require("../../client/backend/models/Contact");
+const nodemailer = require("node:module").createRequire(
+  require.resolve("../../client/backend/app"),
+)("nodemailer");
 process.env.NODE_ENV = "production";
+delete process.env.MONGO_URI;
+delete process.env.VERCEL;
 process.env.CLIENT_URL = "https://portfolio.example";
 process.env.ADMIN_API_KEY = randomUUID();
 for (const field of ["HOST", "PORT", "USER", "PASS"])
