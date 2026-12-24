@@ -1,10 +1,23 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "@fontsource-variable/manrope/index.css";
-import "./index.css";
+import React from "react";
+import ReactDOM from "react-dom/client";
 import App from "./App";
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
+import "./index.css";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
     <App />
-  </StrictMode>,
+    <ToastContainer
+      position="bottom-right"
+      autoClose={4500}
+      hideProgressBar={false}
+      newestOnTop
+      closeOnClick
+      pauseOnFocusLoss
+      draggable
+      pauseOnHover
+      theme="dark"
+    />
+  </React.StrictMode>,
 );

@@ -20,7 +20,19 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         "script-src": ["'self'"],
-        "style-src": ["'self'"],
+        "style-src": [
+          "'self'",
+          "'unsafe-inline'",
+          "https://fonts.googleapis.com",
+          "https://cdn.jsdelivr.net",
+        ],
+        "font-src": [
+          "'self'",
+          "https://fonts.gstatic.com",
+          "https://cdn.jsdelivr.net",
+          "data:",
+        ],
+        "connect-src": ["'self'", "https://api.github.com"],
         "frame-ancestors": ["'none'"],
         "upgrade-insecure-requests": production ? [] : null,
       },

@@ -32,3 +32,24 @@ export async function request(route, body = undefined) {
   }
   return result;
 }
+
+export async function fetchProjects() {
+  if (!apiConfigured) return { data: { data: [] } };
+  const result = await request("projects");
+  const data = (result.data || []).map((item) => {
+    const project = { ...item };
+    for (const key of ["githubUrl", "liveUrl", "apkUrl"]) {
+      if (!/^https:\/\//i.test(project[key])) delete project[key];
+    }
+    return project;
+  });
+  return { data: { data } };
+}
+
+export async function submitContactForm(form) {
+  const fallback = "Please send your message directly by email.";
+  if (!apiConfigured) throw new Error(fallback);
+  const result = await request("contact", form).catch(() => null);
+  if (!result?.success) throw new Error(result?.message || fallback);
+  return result.message;
+}
