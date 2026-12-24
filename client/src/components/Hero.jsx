@@ -1,3 +1,4 @@
+import { RESUME_URL } from "../resume";
 import { useState, useEffect, Suspense, lazy } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-scroll";
@@ -181,7 +182,7 @@ export default function Hero() {
               </button>
             </Link>
             <a
-              href="https://drive.google.com/file/d/1CtBGMVDOIchXxkcpVCnsiqMew4sN006b/view?usp=sharing"
+              href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 glass hover:border-cyan-accent/30 text-text-secondary hover:text-cyan-accent rounded-xl font-body font-semibold transition-all duration-300 group"
